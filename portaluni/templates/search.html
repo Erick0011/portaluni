@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+{% block title %}Pesquisar Universidades | Portal Uni{% endblock %}
+
+{% block content %}
+<h1 class="my-4">Pesquisar Universidades</h1>
+
+<!-- Formulário de filtros -->
+<form method="get" class="row g-3 mb-4">
+  <div class="col-md-4">
+    <input type="text" name="name" class="form-control" placeholder="Nome da Universidade" value="{{ request.args.get('name', '') }}">
+  </div>
+  <div class="col-md-2">
+    <select name="overall_grade" class="form-select">
+      <option value="">Todas as notas</option>
+      <option value="A" {% if request.args.get('overall_grade') == 'A' %}selected{% endif %}>A</option>
+      <option value="A-" {% if request.args.get('overall_grade') == 'A-' %}selected{% endif %}>A-</option>
+      <option value="B" {% if request.args.get('overall_grade') == 'B' %}selected{% endif %}>B</option>
+      <option value="B-" {% if request.args.get('overall_grade') == 'B-' %}selected{% endif %}>B-</option>
+    </select>
+  </div>
+  <div class="col-md-2">
+    <input type="text" name="min_tuition" class="form-control" placeholder="Propina mínima (AKZ)" value="{{ request.args.get('min_tuition', '') }}">
+  </div>
+  <div class="col-md-2">
+    <input type="text" name="max_tuition" class="form-control" placeholder="Propina máxima (AKZ)" value="{{ request.args.get('max_tuition', '') }}">
+  </div>
+  <div class="col-md-2">
+    <select name="institution_type" class="form-select">
+      <option value="">Todos os tipos</option>
+      <option value="Privada" {% if request.args.get('institution_type') == 'Privada' %}selected{% endif %}>Privada</option>
+      <option value="Pública" {% if request.args.get('institution_type') == 'Pública' %}selected{% endif %}>Pública</option>
+    </select>
+  </div>
+  <div class="col-md-4">
+    <input type="text" name="city" class="form-control" placeholder="Cidade" value="{{ request.args.get('city', '') }}">
+  </div>
+  <div class="col-md-4">
+    <input type="text" name="province" class="form-control" placeholder="Província" value="{{ request.args.get('province', '') }}">
+  </div>
+  <div class="col-md-12">
+    <button type="submit" class="btn btn-success">Pesquisar</button>
+  </div>
+</form>
+
+<!-- Resultados -->
+<div class="row">
+  {% if universities %}
+    {% for uni in universities %}
+      <div class="col-md-6 col-lg-4 mb-4">
+        <div class="card h-100">
+          {% if uni.banner_image %}
+            <img src="{{ url_for('static', filename='img/banners/' ~ uni.banner_image) }}" class="card-img-top" alt="{{ uni.name }}">
+          {% endif %}
+          <div class="card-body">
+            <h5 class="card-title">{{ uni.name }}</h5>
+            <p class="card-text">{{ uni.description[:120] }}...</p>
+            <ul class="list-group list-group-flush mb-2">
+              <li class="list-group-item"><strong>Nota geral:</strong> {{ uni.overall_grade }}</li>
+              <li class="list-group-item"><strong>Propina:</strong> {{ uni.average_tuition }}</li>
+              <li class="list-group-item"><strong>Cidade:</strong> {{ uni.city }}</li>
+              <li class="list-group-item"><strong>Tipo:</strong> {{ uni.institution_type }}</li>
+            </ul>
+           <a href="{{ url_for('university.university_detail', id=uni.id) }}" class="btn btn-primary">Ver detalhes</a>
+          </div>
+        </div>
+      </div>
+    {% endfor %}
+  {% else %}
+    <p>Nenhuma universidade encontrada com os filtros selecionados.</p>
+  {% endif %}
+</div>
+{% endblock %}

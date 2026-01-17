@@ -1,0 +1,172 @@
+{% extends "base.html" %} {% block title %}{{ university.name }} | Portal Uni{%
+endblock %} {% block content %}
+<div class="my-4">
+  <!-- Banner -->
+  {% if university.banner_image %}
+  <div class="mb-4">
+    <img
+      src="{{ url_for('static', filename='img/banners/' + university.banner_image) }}"
+      class="img-fluid rounded w-100"
+      style="max-height: 320px; object-fit: cover"
+    />
+  </div>
+  {% endif %}
+
+  <!-- Nome -->
+  <h1 class="fw-bold">{{ university.name }}</h1>
+  <p class="text-muted">
+    {{ university.city }}, {{ university.province }} · {{
+    university.institution_type }}
+  </p>
+
+  <!-- OVERVIEW -->
+  <div class="row g-3 my-4">
+    <div class="col-md-3">
+      <div class="card text-center shadow-sm">
+        <div class="card-body">
+          <h6>Nota Geral</h6>
+          <h3 class="fw-bold">{{ university.overall_grade }}</h3>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-3">
+      <div class="card text-center shadow-sm">
+        <div class="card-body">
+          <h6>Propina Média</h6>
+          <h5>{{ university.average_tuition }}</h5>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-3">
+      <div class="card text-center shadow-sm">
+        <div class="card-body">
+          <h6>Total de Estudantes</h6>
+          <h5>{{ university.total_students }}</h5>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-3">
+      <div class="card text-center shadow-sm">
+        <div class="card-body">
+          <h6>Exame de Acesso</h6>
+          <h5>
+            {% if university.entrance_exam %} Sim {% else %} Não {% endif %}
+          </h5>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DESCRIÇÃO -->
+  <div class="card shadow-sm my-4">
+    <div class="card-body">
+      <h4>Sobre a Universidade</h4>
+      <p>{{ university.description }}</p>
+      <a href="{{ university.website }}" target="_blank">
+        {{ university.website }}
+      </a>
+    </div>
+  </div>
+
+  <!-- AVALIAÇÕES -->
+  <div class="card shadow-sm my-4">
+    <div class="card-body">
+      <h4>Avaliações</h4>
+
+      <div class="row">
+        <div class="col-md-4">
+          Qualidade Académica:
+          <strong>{{ university.academic_quality }}</strong>
+        </div>
+        <div class="col-md-4">
+          Docentes: <strong>{{ university.faculty_quality }}</strong>
+        </div>
+        <div class="col-md-4">
+          Infraestrutura: <strong>{{ university.infrastructure }}</strong>
+        </div>
+        <div class="col-md-4">
+          Custo-benefício: <strong>{{ university.cost_benefit }}</strong>
+        </div>
+        <div class="col-md-4">
+          Empregabilidade: <strong>{{ university.employability }}</strong>
+        </div>
+        <div class="col-md-4">
+          Reputação: <strong>{{ university.reputation }}</strong>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ADMISSIONS STATS -->
+  <div class="card shadow-sm my-4">
+    <div class="card-body">
+      <h4>Estatísticas de Admissão (Últimos 5 anos)</h4>
+
+      <div class="table-responsive">
+        <table class="table table-bordered table-striped mt-3">
+          <thead class="table-dark">
+            <tr>
+              <th>Ano</th>
+              <th>Inscritos</th>
+              <th>Aprovados no Teste</th>
+              <th>Matriculados</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for stat in university.admission_stats %}
+            <tr>
+              <td>{{ stat.year }}</td>
+              <td>{{ stat.applicants }}</td>
+              <td>{{ stat.passed_exam }}</td>
+              <td>{{ stat.enrolled }}</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- CURSOS -->
+  <div class="card shadow-sm my-4">
+    <div class="card-body">
+      <h4>Cursos Oferecidos</h4>
+
+      <div class="row mt-3">
+        {% for course in university.courses %}
+        <div class="col-md-4 mb-3">
+          <div class="card h-100">
+            <div class="card-body">
+              <h5 class="card-title">{{ course.name }}</h5>
+              <p class="mb-1">Grau: {{ course.degree }}</p>
+              <p class="mb-1">Duração: {{ course.duration_years }} anos</p>
+              <p>Nota mínima: {{ course.min_grade }}</p>
+            </div>
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+
+  <!-- ADMISSÃO -->
+  <div class="card shadow-sm my-4">
+    <div class="card-body">
+      <h4>Informações de Candidatura</h4>
+      <p><strong>Período:</strong> {{ university.application_period }}</p>
+      <p><strong>Nota mínima:</strong> {{ university.min_entry_grade }}</p>
+      <p><strong>Documentos necessários:</strong></p>
+      <p>{{ university.required_documents }}</p>
+
+      {% if university.scholarship_available %}
+      <span class="badge bg-success">Bolsas Disponíveis</span>
+      {% else %}
+      <span class="badge bg-secondary">Sem bolsas</span>
+      {% endif %}
+    </div>
+  </div>
+</div>
+{% endblock %}
